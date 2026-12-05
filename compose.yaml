@@ -1,0 +1,45 @@
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: sgd-office-frontend
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+
+    command: npm run dev -- --webpack -H 0.0.0.0
+
+  database:
+    image: postgres:17-alpine
+
+    container_name: sgd-office-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: sgd_office
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: senha_dev_123
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  node_modules:
+
